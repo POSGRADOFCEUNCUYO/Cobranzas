@@ -1071,7 +1071,7 @@ function _renderFilaEst(est, celdas, totP, totA, totS, estadoGen) {
                     + (vig   ? '<div style="font-size:9px;color:#767676;line-height:1.2;">' + vig + '</div>' : '');
     var filaHtml = `
         <td style="text-align:center;"><input type="checkbox" class="chk-e" data-dni="${est.dni}" onchange="onChk()"></td>
-        <td class="cell-name" onclick="irEstudiante(${est.dni})">${escapeHtml(est.apellido + ', ' + est.nombre)}<div style="font-size:10px;font-weight:400;color:#767676;margin-top:1px;">DNI ${escapeHtml(String(est.dni))}</div></td>
+        <td class="cell-name" onclick="irEstudiante('${escapeJsAttr(est.dni)}')">${escapeHtml(est.apellido + ', ' + est.nombre)}<div style="font-size:10px;font-weight:400;color:#767676;margin-top:1px;">DNI ${escapeHtml(String(est.dni))}</div></td>
         <td class="cell-desc" style="color:${est.descuento_porcentaje > 0 ? 'var(--success)' : '#aaa'};">
             <div style="font-weight:700;font-size:13px;">${est.descuento_porcentaje}%</div>
             ${descDetalle}
@@ -2670,7 +2670,7 @@ async function verDocumento(rawUrl, tipo, concepto) {
    NAVEGACIÓN
 ══════════════════════════════════════════════════ */
 function irEstudiante(dni) {
-    window.location.href = 'administrador_5_estudiante.html?dni=' + dni
+    window.location.href = 'administrador_5_estudiante.html?dni=' + encodeURIComponent(String(dni))
         + '&cohorte_id=' + COHORTE_ID
         + '&programa_id=' + PROGRAMA_ID;
 }
